@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Traps Database - Ultimate Collection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .header {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .search-box {
+            max-width: 500px;
+            margin: 2rem auto;
+            display: block;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            outline: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .traps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .trap-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .trap-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .trap-card:nth-child(1) { animation-delay: 0.1s; }
+        .trap-card:nth-child(2) { animation-delay: 0.2s; }
+        .trap-card:nth-child(3) { animation-delay: 0.3s; }
+        .trap-card:nth-child(4) { animation-delay: 0.4s; }
+        .trap-card:nth-child(5) { animation-delay: 0.5s; }
+        .trap-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .trap-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .trap-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #4ecdc4;
+        }
+
+        .trap-difficulty {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: #ff6b6b;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .trap-description {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .materials {
+            background: rgba(0,0,0,0.3);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .youtube-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .youtube-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255,0,0,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .traps-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>🪤 Minecraft Traps Database</h1>
+        <p>The Ultimate Collection of Deadly Traps & Redstone Contraptions</p>
+    </header>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search traps (e.g., TNT, lava, piston)...">
+    </div>
+
+    <div class="container">
+        <div class="traps-grid" id="trapsGrid">
+            <!-- TNT Trap -->
+            <div class="trap-card">
+                <img src="https://i.imgur.com/8zQjK8L.png" alt="TNT Trap" class="trap-image">
+                <h3 class="trap-title">💥 TNT Cannons Trap</h3>
+                <span class="trap-difficulty">Medium</span>
+                <p class="trap-description">Launches enemies into the void with rapid-fire TNT cannons. Perfect for base defense!</p>
+                <div class="materials">
+                    <strong>Materials:</strong> TNT (64), Dispensers (8), Redstone, Slime Blocks, Observers
+                </div>
+                <a href="https://www.youtube.com/watch?v=5qH1Y4p8z0Q" target="_blank" class="youtube-btn">📺 Watch Tutorial</a>
+            </div>
+
+            <!-- Lava Trap -->
+            <div class="trap-card">
+                <img src="https://i.imgur.com/KvL9mX7.png" alt="Lava Trap" class="trap-image">
+                <h3 class="trap-title">🌋 Hidden Lava Door</h3>
+                <span class="trap-difficulty">Easy</span>
+                <p class="trap-description">Fake door that drops lava on intruders. Simple but deadly effective.</p>
+                <div class="materials">
+                    <strong>Materials:</strong> Lava Buckets (4), Dispensers, Pressure Plates, Glass Panes
+                </div>
+                <a href="https://www.youtube.com/watch?v=UJz7Wq3zK8M" target="_blank" class="youtube-btn">📺 Watch Tutorial</a>
+            </div>
+
+            <!-- Piston Crusher -->
+            <div class="trap-card">
+                <img src="https://i.imgur.com/PqR5nT2.jpg" alt="Piston Crusher" class="trap-image">
+                <h3 class="trap-title">🔨 Piston Squash Trap</h3>
+                <span class="trap-difficulty">Medium</span>
+                <p class="trap-description">Multiple pistons crush anything that steps on the trigger plate.</p>
+                <div class="materials">
+                    <strong>Materials:</strong> Sticky Pistons (16), Redstone Torches, Slime Blocks, Iron Blocks
+                </div>
+                <a href="https://www.youtube.com/watch?v=9zK8mPqR5vW" target="_blank" class="youtube-btn">📺 Watch Tutorial</a>
+            </div>
+
+            <!-- Fall Trap -->
+            <div class="trap-card">
+                <img src="https://i.imgur.com/3jK9vL8.png" alt="Fall Trap" class="trap-image">
+                <h3 class="trap-title">💀 100 Block Fall Trap</h3>
+                <span class="trap-difficulty">Easy</span>
+                <p class="trap-description">Invisible floor that drops players 100+ blocks to their death.</p>
+                <div class="materials">
+                    <strong>Materials:</strong> Glass Panes, Water Buckets, Dispensers, Tripwire Hooks
+                </div>
+                <a href="https://www.youtube.com/watch?v=hJ8kLmN2pQ4" target="_blank" class="youtube-btn">📺 Watch Tutorial</a>
+            </div>
+
+            <!-- Arrow Machine -->
+            <div class="trap-card">
+                <img src="https://i.imgur.com/N7vR8kP.jpg" alt="Arrow Machine" class="trap-image">
+                <h3 class="trap-title">🏹 Arrow Storm Trap</h3>
+                <span class="trap-difficulty">Hard</span>
+                <p class="trap-description">Rapid-fire arrow machine gun that shreds through armor.</p>
+                <div class="materials">
+                    <strong>Materials:</strong> Dispensers (12), Arrows (256), Hoppers, Redstone Clocks
+                </div>
+                <a href="https://www.youtube.com/watch?v=mPqR9vK8jL3" target="_blank" class="youtube-btn">📺 Watch Tutorial</a>
+            </div>
+
+            <!-- Creeper Farm Trap -->
+            <div class="trap-card">
+                <img src="https://i.imgur.com/5tY7uM9.png" alt="Creeper Trap" class="trap-image">
+                <h3 class="trap-title">💚 Creeper Spawner Trap</h3>
+                <span class="trap-difficulty">Hard</span>
+                <p class="trap-description">Spawns endless creepers that explode on intruders.</p>
+                <div class="materials">
+                    <strong>Materials:</strong> Spawner, Water, Pistons, Redstone Repeaters, Glass
+                </div>
+                <a href="https://www.youtube.com/watch?v=8LmN2pQ4vR9" target="_blank" class="youtube-btn">📺 Watch Tutorial</a>
+            </div>
+
+            <!-- Fake Diamond Trap -->
+            <div class="trap-card">
+                <img src="https://i.imgur.com/QwE3rT7.jpg" alt="Fake Diamond" class="trap-image">
+                <h3 class="trap-title">💎 Fake Diamond Trap</h3>
+                <span class="trap-difficulty">Easy</span>
+                <p class="trap-description">Fake diamond block that triggers multiple traps when mined.</p>
+                <div class="materials">
+                    <strong>Materials:</strong> Emerald Block, Pressure Plates, TNT, Dispensers
+                </div>
+                <a href="https://www.youtube.com/watch?v=kJ9mPqR5vW8" target="_blank" class="youtube-btn">📺 Watch Tutorial</a>
+            </div>
+
+            <!-- Bedrock Prison -->
+            <div class="trap-card">
+                <img src="https://i.imgur.com/vL8kN2pQ.jpg" alt="Bedrock Prison" class="trap-image">
+                <h3 class="trap-title">⛓️ Bedrock Prison</h3>
+                <span class="trap-difficulty">Medium</span>
+                <p class="trap-description">Traps players in an inescapable bedrock box forever.</p>
+                <div class="materials">
+                    <strong>Materials:</strong> Bedrock (glitched), Pistons, Slime Blocks, Observers
+                </div>
+                <a href="https://www.youtube.com/watch?v=3rT7uY9mPqR" target="_blank" class="youtube-btn">📺 Watch Tutorial</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const trapCards = document.querySelectorAll('.trap-card');
+
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            trapCards.forEach(card => {
+                const title = card.querySelector('.trap-title').textContent.toLowerCase();
+                const description = card.querySelector('.trap-description').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth scroll for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
